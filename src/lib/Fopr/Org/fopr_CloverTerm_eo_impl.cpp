@@ -502,7 +502,7 @@ namespace Org {
           copy(m_Fee_inv, icd, m_w1, 0);
           copy(m_Foo_inv, icd, m_w1, 0);
         } else {
-          int    Nconv;
+          int    Nconv = 0;
           double diff;
           set_mode("even");
           m_solver->solve(m_w2, m_w1, Nconv, diff);

@@ -196,7 +196,7 @@ void AFopr_Rational<AFIELD>::mult(AFIELD& v, const AFIELD& b)
 
   vout.detailed(m_vl, "Number of shift values = %d\n", m_Np);
 
-  int    Nconv;
+  int    Nconv = 0;
   real_t diff;
 
   unique_ptr<Timer> timer(new Timer);

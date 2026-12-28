@@ -346,7 +346,7 @@ namespace Imp {
           copy(m_Fee_inv, spin_color, m_w1, 0);
           copy(m_Foo_inv, spin_color, m_w1, 0);
         } else {
-          int    Nconv;
+          int    Nconv = 0;
           double diff;
           set_mode("even");
 #pragma omp barrier

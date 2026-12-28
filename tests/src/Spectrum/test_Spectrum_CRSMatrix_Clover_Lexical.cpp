@@ -206,7 +206,7 @@ namespace Test_Spectrum_CRSMatrix {
         fopr_c->mult_dag(b2, b);
 
         Field_F xq;
-        int     Nconv;
+        int     Nconv = 0;
         double  diff_CG;
         fopr_c->set_mode("DdagD");
         solver->solve(xq, b2, Nconv, diff_CG);
@@ -246,7 +246,7 @@ namespace Test_Spectrum_CRSMatrix {
         fopr_crs2->set_mode("Ddag");
         b2 = (Field_F)fopr_crs2->mult((Field)b);
 
-        int    Nconv;
+        int    Nconv = 0;
         double diff_CG;
         fopr_crs2->set_mode("DdagD");
         solver_crs->solve(xq, b2, Nconv, diff_CG);

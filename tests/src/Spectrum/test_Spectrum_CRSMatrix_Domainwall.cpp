@@ -225,7 +225,7 @@ namespace Test_Spectrum_CRSMatrix {
           vout.general(vl, " b_5d norm2 = %14.6e\n", b_5d.norm2());
 
           Field  xq_5d(Nin, Nvol, Nex);
-          int    Nconv;
+          int    Nconv = 0;
           double diff;
           fopr_dw->set_mode("DdagD");
           solver->solve(xq_5d, b_5d, Nconv, diff);

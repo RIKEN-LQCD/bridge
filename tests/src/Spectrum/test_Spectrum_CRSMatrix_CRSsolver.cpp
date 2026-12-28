@@ -82,7 +82,7 @@ namespace Test_Spectrum_CRSMatrix
 
     // CGNE solver
     Field  x(b);
-    int    Nconv;
+    int    Nconv = 0;
     double diff;
     fopr_crs->set_mode("DdagD");
     solver->solve(x, b2, Nconv, diff);

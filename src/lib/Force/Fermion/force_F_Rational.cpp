@@ -296,7 +296,7 @@ void Force_F_Rational::force_udiv_impl(Field_G& force, const Field& eta)
 
   m_fopr->set_mode("DdagD");
 
-  int            Nconv;
+  int            Nconv = 0;
   double         diff;
   m_solver->solve(m_psi, m_cl, eta, Nconv, diff);
   vout.general(m_vl, "    diff(max) = %22.15e  \n", diff);

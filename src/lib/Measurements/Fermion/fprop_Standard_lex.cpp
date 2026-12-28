@@ -28,6 +28,7 @@ void Fprop_Standard_lex::invert_D(Field& xq, const Field& b, int& Nconv, double&
 {
   m_solver->get_fopr()->set_mode("D");
 
+  Nconv = 0;
 #pragma omp parallel
   {
     m_solver->solve(xq, b, Nconv, diff);
@@ -40,6 +41,7 @@ void Fprop_Standard_lex::invert_DdagD(Field& xq, const Field& b, int& Nconv, dou
 {
   m_solver->get_fopr()->set_mode("DdagD");
 
+  Nconv = 0;
 #pragma omp parallel
   {
     m_solver->solve(xq, b, Nconv, diff);

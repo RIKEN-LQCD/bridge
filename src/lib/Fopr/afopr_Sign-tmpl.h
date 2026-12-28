@@ -300,7 +300,7 @@ void AFopr_Sign<AFIELD>::mult(AFIELD& v, const AFIELD& b)
 
   m_fopr->set_mode("DdagD");
 
-  int    Nconv;
+  int    Nconv = 0;
   real_t diff;
   m_solver->solve(m_xq, m_sigma, m_w1, Nconv, diff);
 

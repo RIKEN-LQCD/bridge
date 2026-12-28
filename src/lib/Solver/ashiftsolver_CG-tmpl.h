@@ -214,11 +214,15 @@ void AShiftsolver_CG<FIELD, FOPR>::solve(
   }
 
   if (!is_converged) {
-    vout.crucial(m_vl, "Error at %s: not converged.\n",
-                 class_name.c_str());
-    exit(EXIT_FAILURE);
+    if (Nconv < 0) {
+      Nconv2 = m_Niter;
+      vout.detailed(m_vl, "  truncating with iter= %d\n", Nconv2);
+    } else {
+      vout.crucial(m_vl, "Error at %s: not converged.\n",
+                   class_name.c_str());
+      exit(EXIT_FAILURE);
+    }
   }
-
 
   std::vector<double> diffs(m_Nshift);
   for (int i = 0; i < m_Nshift; ++i) {
