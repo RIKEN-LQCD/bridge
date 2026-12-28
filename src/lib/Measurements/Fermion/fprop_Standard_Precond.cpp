@@ -87,6 +87,7 @@ void Fprop_Standard_Precond::invert_D_prec(Field& xq, const Field& b,
   //  m_fopr->set_mode("D_prec");
   m_fopr->mult_dag(v2, b, "D_prec");
 
+  Nconv = 0;
   m_solver->solve(xq, v2, Nconv, diff);
   vout.detailed(m_vl, "    Solver: Nconv = %6d  diff  = %12.6e\n",
                 Nconv, diff);
@@ -113,6 +114,7 @@ void Fprop_Standard_Precond::invert_DdagD_prec(Field& xq, const Field& b,
   m_fopr->mult_dag(v2, b, "Prec");
 
   m_fopr->set_mode("DdagD_prec");
+  Nconv = 0;
   m_solver->solve(xq, v2, Nconv, diff);
   vout.detailed(m_vl, "    Solver: Nconv = %6d  diff  = %12.6e\n",
                 Nconv, diff);
@@ -139,6 +141,7 @@ void Fprop_Standard_Precond::invert_D_plain(Field& xq, const Field& b,
   m_fopr->mult_dag(v2, b);
   m_fopr->set_mode("DdagD");
 
+  Nconv = 0;
   m_solver->solve(xq, v2, Nconv, diff);
   vout.detailed(m_vl, "    Solver: Nconv = %6d  diff  = %12.6e\n",
                 Nconv, diff);
@@ -151,6 +154,7 @@ void Fprop_Standard_Precond::invert_DdagD_plain(Field& xq, const Field& b,
 {
   m_fopr->set_mode("DdagD");
 
+  Nconv = 0;
   m_solver->solve(xq, b, Nconv, diff);
   vout.detailed(m_vl, "    Solver: Nconv = %6d  diff  = %12.6e\n",
                 Nconv, diff);

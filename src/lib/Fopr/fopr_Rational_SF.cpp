@@ -175,7 +175,7 @@ void Fopr_Rational_SF::mult(Field& v, const Field& b)
 
   Field_SF::set_boundary_zero(v);
 
-  int    Nconv;
+  int    Nconv = 0;
   double diff;
 
   m_fopr->set_mode("DdagD");

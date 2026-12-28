@@ -222,7 +222,7 @@ namespace Test_Spectrum_Overlap {
 
           source->set(b, icd);
 
-          int    Nconv;
+          int    Nconv = 0;
           double diff;
           fopr_overlap->set_mode("D");
           solver->solve(sq[icd], b, Nconv, diff);

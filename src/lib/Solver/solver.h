@@ -53,6 +53,13 @@ class Solver
 
   virtual void get_parameters(Parameters& params) const = 0;
 
+  //! Initialize Nconv before each call (in/out).
+  /*!
+     Use zero for the usual exit on nonconvergence. A negative input
+     requests the current iterate when the iteration budget is exhausted,
+     following ASolver_BiCGStab. Use the same input on all threads and ranks.
+     Check the returned relative residual diff before using the solution.
+  */
   virtual void solve(Field& solution, const Field& source, int& Nconv, double& diff) = 0;
 
   virtual Fopr *get_fopr() = 0;

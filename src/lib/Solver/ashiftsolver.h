@@ -40,6 +40,13 @@ class AShiftsolver
 
   virtual void get_parameters(Parameters&) const = 0;
 
+  //! Initialize Nconv before each call (in/out).
+  /*!
+     Use zero for the usual exit on nonconvergence. A negative input
+     requests the current iterate when the iteration budget is exhausted,
+     following ASolver_BiCGStab. Use the same input on all threads and ranks.
+     Check the returned relative residual diff before using the solution.
+  */
   virtual void solve(std::vector<FIELD>& solution,
                      const std::vector<double>& shift,
                      const FIELD& source,

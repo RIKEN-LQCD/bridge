@@ -167,7 +167,7 @@ double Action_F_Standard_SF::calcH()
   m_fopr->set_config(m_U);
   m_fopr->set_mode("DdagD");
 
-  int    Nconv;
+  int    Nconv = 0;
   double diff;
   m_solver->solve(v1, m_psf, Nconv, diff);
 
@@ -218,7 +218,7 @@ void Action_F_Standard_SF::force(Field& force)
   m_fopr->set_config(m_U);
   m_fopr->set_mode("DdagD");
 
-  int    Nconv;
+  int    Nconv = 0;
   double diff;
   m_solver->solve(eta, m_psf, Nconv, diff);
 

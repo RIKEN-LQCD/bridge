@@ -284,11 +284,15 @@ void Solver_BiCGStab_L_Cmplx::solve(Field& xq, const Field& b,
 
 
   if (!is_converged) {
-    vout.crucial(m_vl, "Error at %s: not converged.\n", class_name.c_str());
-    vout.crucial(m_vl, "  iter(final): %8d  %22.15e\n", Nconv2, diff2 / bnorm2);
-    exit(EXIT_FAILURE);
+    if (Nconv < 0) {
+      if (m_Nrestart == 0) diff2 = rr;
+      vout.detailed(m_vl, "  truncating with iter= %d\n", Nconv2);
+    } else {
+      vout.crucial(m_vl, "Error at %s: not converged.\n", class_name.c_str());
+      vout.crucial(m_vl, "  iter(final): %8d  %22.15e\n", Nconv2, diff2 / bnorm2);
+      exit(EXIT_FAILURE);
+    }
   }
-
 
   copy(xq, m_x); // xq = x;
 
